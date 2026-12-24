@@ -1,0 +1,21 @@
+{
+  "upstream": "3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7",
+  "commitment": "7c8366db41b74ffbd70834bf9f1668172f33ec2336bd31b5e02fa3021e6556c8",
+  "input_sha256": "3937d2363931de5958d226ea6ece59befb7264028ec07e1922758d3eeaae989a",
+  "parts": [
+    "RESETS_3937D23639_0",
+    "RESETS_3937D23639_1",
+    "RESETS_3937D23639_2",
+    "RESETS_3937D23639_3",
+    "RESETS_3937D23639_4",
+    "RESETS_3937D23639_5"
+  ],
+  "episodes": 150,
+  "actions": 13500,
+  "started": "2026-12-23T15:18:46.320185+00:00",
+  "finished": "2026-12-23T15:21:00.727213+00:00",
+  "capture_sha256": "6fb09831788ef0622fff23f384aa7dbfcd814c43689aa6e813dffb410023a6b4",
+  "trace_sha256": "85ff2c8c8a85f4076251522ffc2300a83802cd5cb0a28718cddbf737943c18ef",
+  "task_file_sha256": "588e8db4a6be13e41f00b83332906ac91bc6fda8e3e211a06c8a31431b0d0742",
+  "local_csv_sha256": "65312d5bc6ea3514f264e544237c2e1dbc77319570ae5ca1002440be3a169283"
+}

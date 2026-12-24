@@ -1,0 +1,11 @@
+/.venv/
+/H-JEPA/
+/eval_trajs/
+/research/
+/trial*/
+/results*/
+__pycache__/
+*.pyc
+*.log
+.env
+*.bin

@@ -1,0 +1,87 @@
+name: Full simulator replay
+run-name: Sensa · 600 recorded episodes
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: visual-planning-judge
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sensa-jepa/sensa-visual-planning'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      MUJOCO_GL: osmesa
+      PYOPENGL_PLATFORM: osmesa
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.13"
+      - name: Install public simulator and verify all task archives
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y --no-install-recommends libosmesa6 libgl1 libgl1-mesa-dri libegl1 libegl-mesa0
+          bash verification/setup.sh ant
+          for game in pusht fourroom cube; do
+            python -I -B verification/fetch.py "$game" --data eval_trajs
+          done
+          python -I -B verification/test_judge.py
+      - name: ant · 42 · 50 episodes
+        env:
+          ARCHIVE_6A944059EC_00: ${{ secrets.ARCHIVE_6A944059EC_00 }}
+        run: python -I -B verification/series.py ant_42
+      - name: ant · 43 · 50 episodes
+        env:
+          ARCHIVE_190AB85AA4_00: ${{ secrets.ARCHIVE_190AB85AA4_00 }}
+        run: python -I -B verification/series.py ant_43
+      - name: ant · 44 · 50 episodes
+        env:
+          ARCHIVE_DA45ADCFD4_00: ${{ secrets.ARCHIVE_DA45ADCFD4_00 }}
+        run: python -I -B verification/series.py ant_44
+      - name: pusht · 42 · 50 episodes
+        env:
+          ARCHIVE_EFB1682D1A_00: ${{ secrets.ARCHIVE_EFB1682D1A_00 }}
+          ARCHIVE_EFB1682D1A_01: ${{ secrets.ARCHIVE_EFB1682D1A_01 }}
+        run: python -I -B verification/series.py pusht_42
+      - name: pusht · 43 · 50 episodes
+        env:
+          ARCHIVE_FB3DEE63D9_00: ${{ secrets.ARCHIVE_FB3DEE63D9_00 }}
+          ARCHIVE_FB3DEE63D9_01: ${{ secrets.ARCHIVE_FB3DEE63D9_01 }}
+        run: python -I -B verification/series.py pusht_43
+      - name: pusht · 44 · 50 episodes
+        env:
+          ARCHIVE_8E04D27545_00: ${{ secrets.ARCHIVE_8E04D27545_00 }}
+          ARCHIVE_8E04D27545_01: ${{ secrets.ARCHIVE_8E04D27545_01 }}
+        run: python -I -B verification/series.py pusht_44
+      - name: fourroom · 42 · 50 episodes
+        env:
+          ARCHIVE_894C33C5A2_00: ${{ secrets.ARCHIVE_894C33C5A2_00 }}
+        run: python -I -B verification/series.py fourroom_42
+      - name: fourroom · 43 · 50 episodes
+        env:
+          ARCHIVE_8A3E7F5976_00: ${{ secrets.ARCHIVE_8A3E7F5976_00 }}
+        run: python -I -B verification/series.py fourroom_43
+      - name: fourroom · 44 · 50 episodes
+        env:
+          ARCHIVE_F9AB9A95CC_00: ${{ secrets.ARCHIVE_F9AB9A95CC_00 }}
+        run: python -I -B verification/series.py fourroom_44
+      - name: cube · 42 · 50 episodes
+        env:
+          ARCHIVE_1668D8E1B3_00: ${{ secrets.ARCHIVE_1668D8E1B3_00 }}
+        run: python -I -B verification/series.py cube_42
+      - name: cube · 43 · 50 episodes
+        env:
+          ARCHIVE_C4BD000DB0_00: ${{ secrets.ARCHIVE_C4BD000DB0_00 }}
+        run: python -I -B verification/series.py cube_43
+      - name: cube · 44 · 50 episodes
+        env:
+          ARCHIVE_DF48340DBD_00: ${{ secrets.ARCHIVE_DF48340DBD_00 }}
+        run: python -I -B verification/series.py cube_44
+      - name: Compare all 600 outcomes
+        run: python -I -B verification/series.py summarize

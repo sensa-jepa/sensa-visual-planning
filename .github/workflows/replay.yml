@@ -1,0 +1,86 @@
+name: Public simulator check
+run-name: Recorded actions · ${{ inputs.environment }} · task 0
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        description: Environment for a one-episode replay
+        options: [pusht, fourroom, ant, cube, suite]
+        required: true
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch'
+    concurrency:
+      group: visual-planning-judge
+      queue: max
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MUJOCO_GL: osmesa
+      PYOPENGL_PLATFORM: osmesa
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: request
+        name: Validate the requested simulator
+        run: python3 -I -B verification/request.py
+      - if: steps.request.outputs.game != ''
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.13"
+      - name: Install Mesa for CPU rendering
+        if: contains(fromJSON('["cube","ant","suite"]'), steps.request.outputs.game)
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y --no-install-recommends libosmesa6 libgl1 libgl1-mesa-dri libegl1 libegl-mesa0
+      - name: Install public simulator and verify tasks
+        if: steps.request.outputs.game != ''
+        env:
+          GAME: ${{ steps.request.outputs.game }}
+        run: |
+          if [ "$GAME" = suite ]; then
+            bash verification/setup.sh ant
+          else
+            bash verification/setup.sh "$GAME"
+          fi
+          python -I -B verification/test_judge.py
+      - name: Compute termination in the simulator
+        if: steps.request.outputs.game != '' && steps.request.outputs.game != 'suite'
+        env:
+          GAME: ${{ steps.request.outputs.game }}
+          ACTION_WITNESS: ${{ secrets[steps.request.outputs.game == 'ant' && 'PUBLISHED_ANT' || format('WITNESS_{0}', steps.request.outputs.game)] }}
+        run: python -I -B verification/replay.py "$GAME" --hjepa H-JEPA --data eval_trajs
+      - name: Check four published episodes sequentially
+        if: steps.request.outputs.game == 'suite' && github.event_name == 'workflow_dispatch'
+        env:
+          SHOW_REPLAY: "1"
+          ACTION_ANT: ${{ secrets.PUBLISHED_ANT }}
+          ACTION_CUBE: ${{ secrets.WITNESS_CUBE }}
+          ACTION_PUSHT: ${{ secrets.WITNESS_PUSHT }}
+          ACTION_FOURROOM: ${{ secrets.WITNESS_FOURROOM }}
+        run: |
+          status=0
+          for k in ant cube pusht fourroom; do
+            if [ "$k" != ant ]; then
+              python -I -B verification/fetch.py "$k" --data eval_trajs || { status=1; continue; }
+            fi
+            var="ACTION_${k^^}"
+            ACTION_WITNESS="${!var}" python -I -B verification/replay.py "$k" --hjepa H-JEPA --data eval_trajs || status=1
+          done
+          exit "$status"
+      - name: Save display frames for the published examples
+        if: steps.request.outputs.game == 'suite' && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: simulator-previews
+          path: previews/*.webp
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0

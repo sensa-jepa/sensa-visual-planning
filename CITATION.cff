@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "Please cite the technical report when referring to these experiments."
+type: software
+title: "SenSa visual planning experiments on the H-JEPA benchmarks"
+authors:
+  - family-names: Djigo
+    given-names: Gary
+date-released: "2026-12-23"
+repository-code: "https://github.com/sensa-jepa/sensa-visual-planning"
+url: "https://github.com/sensa-jepa/sensa-visual-planning"
+abstract: >-
+  SenSa reached the goal in 600 episodes on 200 fixed development tasks across four H-JEPA environments.
+  Each task ran with three planning seeds.
+  The report includes time to first success, controller latency and a separate 150-episode Push-T replication with recorded simulator resets.
+keywords:
+  - SenSa
+  - H-JEPA
+  - visual planning
+  - world models
+  - Visual AntMaze
+  - Push-T
+  - FourRoom Distractors
+  - OGBench Cube
+preferred-citation:
+  type: report
+  title: "Visual Planning with SenSa on Four H-JEPA Benchmarks"
+  authors:
+    - family-names: Djigo
+      given-names: Gary
+  year: 2026
+  month: 12
+  date-published: "2026-12-23"
+  pages: 4
+  url: "https://github.com/sensa-jepa/sensa-visual-planning/blob/main/Sensa-Report.pdf"
+references:
+  - type: article
+    title: "H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Planning"
+    authors:
+      - family-names: Zhang
+        given-names: Wancong
+      - family-names: Terver
+        given-names: Basile
+      - family-names: Rabbat
+        given-names: Michael
+      - family-names: LeCun
+        given-names: Yann
+      - family-names: Balestriero
+        given-names: Randall
+    year: 2026
+    journal: arXiv
+    url: "https://arxiv.org/abs/2610.06805"

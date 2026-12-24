@@ -1,0 +1,65 @@
+{
+  "controller_commitment": "7c8366db41b74ffbd70834bf9f1668172f33ec2336bd31b5e02fa3021e6556c8",
+  "data_commit": "cc05cb8d2aaf9aec0d5364d073c6369ff760b60b",
+  "evaluator": "f6248abc5269edd154f105c2fd293a4c134de6acbf5bd439c89c8f195363fa2c",
+  "inputs": {
+    "ant": "72325de082844e0fb85459ae970c2197dd9030edb1bab3891be9a18d465f4362",
+    "cube": "8880d7d72f0d044dcc3df0deab162f2488ff603a4cb01d472c5272d80a01a5e7",
+    "fourroom": "c2942918f7f6484de3b58f26023a8a49349da8d4bc82bb293e7347699c5f52ba",
+    "pusht": "588e8db4a6be13e41f00b83332906ac91bc6fda8e3e211a06c8a31431b0d0742"
+  },
+  "modes": {
+    "ant": "ant_l3",
+    "cube": "cube_l4",
+    "fourroom": "fourroom_l3",
+    "pusht": "pusht_l2"
+  },
+  "paths": {
+    "ant": "ant/expert_grid_d3_n50.pt",
+    "cube": "ogbench/goal_offset_20_pickup_val.pt",
+    "fourroom": "fourroom/fourroom_tp35_cross2_goal75_n50_d1.pt",
+    "pusht": "pusht/goal_offset_75_val.pt"
+  },
+  "rules": {
+    "ant": {
+      "hash": "8e2aa8756316dc9f85fd552efc8c2e18d964078229766e1d9c70899e2f2c92b5",
+      "steps": 350,
+      "stride": 10
+    },
+    "cube": {
+      "hash": "275212992647e87d1ce5a5d1a7c0cba17761e3b3bb02b0893b74c992faeca436",
+      "steps": 30,
+      "stride": 10
+    },
+    "fourroom": {
+      "hash": "0c808e5b9f16e0cc611e604025233a90ef5fe492927facc71db819b222da2589",
+      "steps": 210,
+      "stride": 10
+    },
+    "pusht": {
+      "hash": "6cf1d1b85bcb8a7a9ceab926a3abefeb81658126d7bc4c5b798e64b14b100f55",
+      "steps": 90,
+      "stride": 10
+    }
+  },
+  "upstream": "3cae9e340b2a9c8e00f2302ed1af8f9e9ab7f7c7",
+  "versions": {
+    "dm-control": "1.0.36",
+    "gymnasium": "1.2.3",
+    "h5py": "3.16.0",
+    "hydra-core": "1.3.2",
+    "mujoco": "3.14.0",
+    "numpy": "2.3.2",
+    "ogbench": "1.2.1",
+    "omegaconf": "2.3.0",
+    "opencv-python-headless": "5.1.0.95",
+    "psutil": "7.2.2",
+    "pygame": "2.6.1",
+    "pymunk": "7.4.0",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.12.1+cpu",
+    "torchvision": "0.27.1"
+  },
+  "world": "c5626934594609fd0c9a92a3260acef482e2c40122756e43808ec47d6373f6a8"
+}

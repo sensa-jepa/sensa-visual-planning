@@ -1,0 +1,81 @@
+{
+  "csv_sha256": "75ca000963e09f2f935a7a41cfcc66a0a414ee733148133d87a169aee0063674",
+  "groups": {
+    "ant_42": {
+      "parts": [
+        "ARCHIVE_6A944059EC_00"
+      ],
+      "sha256": "6a944059ecfbc5d93e7af86d83999691b3e3a752c334802665d0eb69329020d4"
+    },
+    "ant_43": {
+      "parts": [
+        "ARCHIVE_190AB85AA4_00"
+      ],
+      "sha256": "190ab85aa4818ae190cfd818e2d0bde0e4188d9ce7c94457db598238d5783a68"
+    },
+    "ant_44": {
+      "parts": [
+        "ARCHIVE_DA45ADCFD4_00"
+      ],
+      "sha256": "da45adcfd4cd7303ce50f84cb229d76422cef1881f9b3be0b04636b5fc8deadf"
+    },
+    "cube_42": {
+      "parts": [
+        "ARCHIVE_1668D8E1B3_00"
+      ],
+      "sha256": "1668d8e1b36e347a45cbfe69f9c0f9c9cff45dc769071b6239378d3e7c34b652"
+    },
+    "cube_43": {
+      "parts": [
+        "ARCHIVE_C4BD000DB0_00"
+      ],
+      "sha256": "c4bd000db0f92ace92025579f34001a1b4c71487b53bb00f5fb83030a74972e3"
+    },
+    "cube_44": {
+      "parts": [
+        "ARCHIVE_DF48340DBD_00"
+      ],
+      "sha256": "df48340dbddd50032de993caf117cbcf4ed2d690e0dc655391e23f8b5561606e"
+    },
+    "fourroom_42": {
+      "parts": [
+        "ARCHIVE_894C33C5A2_00"
+      ],
+      "sha256": "894c33c5a234cbbcb76ebc8b6a68ef8ef2b7dc09c1eb4de717c5f2b3fd517ab1"
+    },
+    "fourroom_43": {
+      "parts": [
+        "ARCHIVE_8A3E7F5976_00"
+      ],
+      "sha256": "8a3e7f59761094d22b996e0ca9ecec8e11ac0035617c852a4212d4d233208e65"
+    },
+    "fourroom_44": {
+      "parts": [
+        "ARCHIVE_F9AB9A95CC_00"
+      ],
+      "sha256": "f9ab9a95cc9a58b553faf2d9a37baec71b86f4698b04edbf4d43ba6141a6f8c2"
+    },
+    "pusht_42": {
+      "parts": [
+        "ARCHIVE_EFB1682D1A_00",
+        "ARCHIVE_EFB1682D1A_01"
+      ],
+      "sha256": "efb1682d1ad57887d35d18cfeb874ce6628fd290ebf929057dce4ba805146402"
+    },
+    "pusht_43": {
+      "parts": [
+        "ARCHIVE_FB3DEE63D9_00",
+        "ARCHIVE_FB3DEE63D9_01"
+      ],
+      "sha256": "fb3dee63d983daa1f1e619f042adfd9fc0d03cdc87fa59a7af75a861efba985d"
+    },
+    "pusht_44": {
+      "parts": [
+        "ARCHIVE_8E04D27545_00",
+        "ARCHIVE_8E04D27545_01"
+      ],
+      "sha256": "8e04d275456a192970b82a6656d1356fed38d6c7651b362d6c1cf0eb4a72d860"
+    }
+  },
+  "protocol_sha256": "caff3e9eef7f32c60b04881d9e8823d370d6871e72930da553f8f6072ebc797b"
+}
